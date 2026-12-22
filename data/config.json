@@ -1,0 +1,76 @@
+{
+  "siteName": "Mr Electrique",
+  "siteTagline": "دروس الكهرباء ببساطة — من الأساسيات حتى الاحتراف",
+  "siteDescription": "منصة تعليمية عربية بمصطلحات فرنسية متخصصة في دروس الكهرباء المنزلية، الصناعية، الإلكترونيك، القياسات، مع حاسبات تفاعلية واختبارات تطبيقية.",
+  "instagramHandle": "@mr__electrique",
+  "instagramUrl": "https://www.instagram.com/mr__electrique",
+  "email": "contact@mrelectrique.com",
+  "siteUrl": "https://mohamed2-ctrl.github.io/mr-electrique",
+  "currencyLabel": "DH",
+  "defaultKwhPrice": 1.25,
+  "announcement": {
+    "enabled": true,
+    "text": "جديد: جرب حاسبات الكهرباء التفاعلية (قانون أوم، مقطع الكابل، الفاتورة وألوان المقاومات) مجاناً!",
+    "link": "tools.html"
+  },
+  "ads": {
+    "enabled": true,
+    "showPlaceholders": true,
+    "publisherId": "",
+    "autoAdsScript": "",
+    "slots": {
+      "header": "",
+      "inFeed": "",
+      "articleTop": "",
+      "articleMid": "",
+      "articleBottom": "",
+      "sidebar": "",
+      "tools": ""
+    }
+  },
+  "categories": [
+    {
+      "id": "bases",
+      "name": "أساسيات الكهرباء",
+      "nameFr": "Bases & Lois",
+      "description": "التوتر، التيار، المقاومة، قانون أوم، القدرة الكهربائية والفرق بين AC و DC.",
+      "icon": "bolt"
+    },
+    {
+      "id": "batiment",
+      "name": "كهرباء منزلية",
+      "nameFr": "Électricité Bâtiment",
+      "description": "اللوحة الكهربائية، القواطع، التوصيل va-et-vient، المآخذ والتأريض.",
+      "icon": "home"
+    },
+    {
+      "id": "industrielle",
+      "name": "كهرباء صناعية",
+      "nameFr": "Électricité Industrielle",
+      "description": "الكونتاكتور، المرحل الحراري، إقلاع المحركات ثلاثية الطور ومخططات التحكم.",
+      "icon": "factory"
+    },
+    {
+      "id": "electronique",
+      "name": "إلكترونيك",
+      "nameFr": "Électronique",
+      "description": "المقاومات، المكثفات، الديود، الترانزستور وقراءة البطاقات الإلكترونية.",
+      "icon": "cpu"
+    },
+    {
+      "id": "mesures",
+      "name": "قياسات وصيانة",
+      "nameFr": "Mesures & Dépannage",
+      "description": "استعمال الملتيميتر، تشخيص الأعطال، وقواعد السلامة الكهربائية.",
+      "icon": "gauge"
+    },
+    {
+      "id": "exercices",
+      "name": "تمارين وامتحانات",
+      "nameFr": "Exercices & OFPPT",
+      "description": "تمارين محلولة، تحضير لمباريات وامتحانات التكوين المهني والبكالوريا.",
+      "icon": "book"
+    }
+  ],
+  "footerNote": "المحتوى تعليمي بالكامل — يرجى دائماً قطع التيار الكهربائي واتباع قواعد السلامة قبل أي تدخل عملي."
+}

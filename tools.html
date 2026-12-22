@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبات الكهرباء التفاعلية | Mr Electrique</title>
+  <meta name="description" content="حاسبات كهربائية مجانية: قانون أوم والقدرة، اختيار مقطع الكابل والـ Disjoncteur، حساب فاتورة الكهرباء kWh، وقراءة ألوان المقاومة.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>حاسبات الكهرباء التفاعلية</h1>
+        <p>أدوات عملية وسريعة لحساب القيم الكهربائية الأساسية ومراجعة التمارين واختيار المقاطع المناسبة بسهولة.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="tools-tabs" role="tablist">
+        <button type="button" class="tool-tab active" data-tab="ohm" role="tab">قانون أوم والقدرة</button>
+        <button type="button" class="tool-tab" data-tab="cable" role="tab">مقطع الكابل والـ Disjoncteur</button>
+        <button type="button" class="tool-tab" data-tab="bill" role="tab">حاسبة الفاتورة (kWh)</button>
+        <button type="button" class="tool-tab" data-tab="resistor" role="tab">ألوان المقاومة</button>
+      </div>
+
+      <!-- 1: Ohm's Law -->
+      <section class="calc-panel active" id="panel-ohm">
+        <h2 style="margin:0 0 6px;">حاسبة قانون أوم والقدرة (<span class="ltr">Loi d'Ohm & Puissance</span>)</h2>
+        <p style="margin:0 0 20px;color:var(--text-secondary);">أدخل <strong>قيمتين فقط</strong> واضغط على "احسب" لإيجاد باقي المقادير مع المعادلة المستعملة.</p>
+        <div class="calc-grid">
+          <div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ohm-u">التوتر <span class="ltr">Tension U (V)</span></label>
+                <input type="number" id="ohm-u" step="any" placeholder="مثال: 230">
+              </div>
+              <div class="field">
+                <label for="ohm-i">شدة التيار <span class="ltr">Courant I (A)</span></label>
+                <input type="number" id="ohm-i" step="any" placeholder="مثال: 10">
+              </div>
+              <div class="field">
+                <label for="ohm-r">المقاومة <span class="ltr">Résistance R (Ω)</span></label>
+                <input type="number" id="ohm-r" step="any" placeholder="مثال: 23">
+              </div>
+              <div class="field">
+                <label for="ohm-p">القدرة <span class="ltr">Puissance P (W)</span></label>
+                <input type="number" id="ohm-p" step="any" placeholder="مثال: 2300">
+              </div>
+              <div class="field">
+                <label for="ohm-cos">معامل القدرة <span class="ltr">cos φ</span> (اختياري)</label>
+                <input type="number" id="ohm-cos" step="0.05" min="0.1" max="1" value="1">
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="ohm-calc-btn">احسب الآن</button>
+              <button type="button" class="btn btn-secondary" id="ohm-reset-btn">مسح القيم</button>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <h3>النتائج</h3>
+            <div class="result-metrics" id="ohm-results">
+              <div class="metric-tile"><span>التوتر (U)</span><strong>—</strong></div>
+              <div class="metric-tile"><span>التيار (I)</span><strong>—</strong></div>
+              <div class="metric-tile"><span>المقاومة (R)</span><strong>—</strong></div>
+              <div class="metric-tile"><span>القدرة (P)</span><strong>—</strong></div>
+            </div>
+            <pre class="formula-box" id="ohm-formula" style="margin:14px 0 0;font-size:0.9rem;">أدخل قيمتين واضغط "احسب" لعرض المعادلات.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2: Cable Sizing -->
+      <section class="calc-panel" id="panel-cable">
+        <h2 style="margin:0 0 6px;">حاسبة مقطع الكابل والـ <span class="ltr">Disjoncteur</span></h2>
+        <p style="margin:0 0 20px;color:var(--text-secondary);">تقدير سريع لمقطع السلك النحاسي أو الألمنيوم وعيار القاطع وهبوط التوتر (<span class="ltr">Chute de tension</span>).</p>
+        <div class="calc-grid">
+          <div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cable-phase">نوع الشبكة</label>
+                <select id="cable-phase">
+                  <option value="mono">أحادي الطور (Monophasé 230V)</option>
+                  <option value="tri">ثلاثي الطور (Triphasé 400V)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cable-material">مادة السلك</label>
+                <select id="cable-material">
+                  <option value="cu">نحاس (Cuivre)</option>
+                  <option value="al">ألمنيوم (Aluminium)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cable-power">القدرة (<span class="mono">kW</span>)</label>
+                <input type="number" id="cable-power" step="0.1" min="0.1" value="3">
+              </div>
+              <div class="field">
+                <label for="cable-length">طول الكابل بالمتر (<span class="mono">m</span>)</label>
+                <input type="number" id="cable-length" step="1" min="1" value="25">
+              </div>
+              <div class="field">
+                <label for="cable-cos">معامل القدرة <span class="ltr">cos φ</span></label>
+                <input type="number" id="cable-cos" step="0.05" min="0.5" max="1" value="0.9">
+              </div>
+              <div class="field">
+                <label for="cable-drop-max">أقصى هبوط توتر (<span class="mono">%</span>)</label>
+                <input type="number" id="cable-drop-max" step="0.5" min="1" max="8" value="3">
+              </div>
+            </div>
+            <div style="margin-top:18px;">
+              <button type="button" class="btn btn-primary" id="cable-calc-btn">حساب المقطع المناسب</button>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <h3>التوصية التقنية</h3>
+            <div class="result-metrics" id="cable-results"></div>
+            <div class="callout callout-tip" style="margin:14px 0 0;font-size:0.86rem;" id="cable-note"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3: Electricity Bill -->
+      <section class="calc-panel" id="panel-bill">
+        <h2 style="margin:0 0 6px;">حاسبة استهلاك الكهرباء والفاتورة (<span class="mono">kWh</span>)</h2>
+        <p style="margin:0 0 20px;color:var(--text-secondary);">أضف أجهزتك المنزلية مع القدرة بالواط وساعات التشغيل اليومية لتقدير الاستهلاك والتكلفة الشهرية.</p>
+        <div class="calc-grid">
+          <div>
+            <div class="field" style="max-width:260px;margin-bottom:14px;">
+              <label for="kwh-price">ثمن الكيلوواط ساعة (قابل للتعديل)</label>
+              <input type="number" id="kwh-price" step="0.05" min="0" value="1.25">
+            </div>
+            <div class="appliance-list" id="appliance-list"></div>
+            <button type="button" class="btn btn-secondary btn-sm" id="add-appliance-btn">+ إضافة جهاز</button>
+          </div>
+          <div class="result-box">
+            <h3>ملخص الاستهلاك والتكلفة</h3>
+            <div class="result-metrics" id="bill-results"></div>
+            <p style="margin:14px 0 0;font-size:0.84rem;color:var(--text-muted);">
+              ملاحظة: الحساب تقريبي باعتبار شطر سعري ثابت. الفاتورة الفعلية تتضمن الأشطر والرسوم الضريبية (TVA / ضريبة التلفزة...).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4: Resistor Color Code -->
+      <section class="calc-panel" id="panel-resistor">
+        <h2 style="margin:0 0 6px;">حاسبة ألوان المقاومة (<span class="ltr">Code couleur 4 anneaux</span>)</h2>
+        <p style="margin:0 0 20px;color:var(--text-secondary);">اختر ألوان الحلقات الأربع لقراءة القيمة مباشرة.</p>
+
+        <div class="resistor-visual">
+          <svg width="380" height="110" viewBox="0 0 380 110" aria-label="شكل مقاومة كهربائية">
+            <line x1="10" y1="55" x2="95" y2="55" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="285" y1="55" x2="370" y2="55" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+            <rect x="85" y="20" width="210" height="70" rx="28" fill="#e6cfa3" stroke="#b59461" stroke-width="3"/>
+            <rect id="band-rect-1" x="122" y="21" width="18" height="68" fill="#78350f"/>
+            <rect id="band-rect-2" x="158" y="21" width="18" height="68" fill="#18181b"/>
+            <rect id="band-rect-3" x="194" y="21" width="18" height="68" fill="#dc2626"/>
+            <rect id="band-rect-4" x="242" y="21" width="18" height="68" fill="#ca8a04"/>
+          </svg>
+        </div>
+
+        <div class="calc-grid">
+          <div class="form-grid">
+            <div class="field">
+              <label for="res-b1">الحلقة 1 (الرقم الأول)</label>
+              <select id="res-b1"></select>
+            </div>
+            <div class="field">
+              <label for="res-b2">الحلقة 2 (الرقم الثاني)</label>
+              <select id="res-b2"></select>
+            </div>
+            <div class="field">
+              <label for="res-b3">الحلقة 3 (المضاعف)</label>
+              <select id="res-b3"></select>
+            </div>
+            <div class="field">
+              <label for="res-b4">الحلقة 4 (نسبة الخطأ)</label>
+              <select id="res-b4"></select>
+            </div>
+          </div>
+          <div class="result-box">
+            <h3>القيمة المقروءة</h3>
+            <div class="result-metrics" id="res-results"></div>
+            <pre class="formula-box" id="res-raw-ohms" style="margin:14px 0 0;font-size:0.95rem;"></pre>
+          </div>
+        </div>
+      </section>
+
+      <div class="ad-slot-wrapper" data-ad-slot="tools" style="margin-top:28px;"></div>
+    </div>
+  </main>
+
+  <div id="site-footer-root"></div>
+  <script src="js/common.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

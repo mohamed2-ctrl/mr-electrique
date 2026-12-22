@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://mohamed2-ctrl.github.io/mr-electrique/sitemap.xml

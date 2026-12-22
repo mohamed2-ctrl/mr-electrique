@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — Mr Electrique</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
+        <div>
+          <span class="brand-name">Mr <span>Electrique</span></span>
+          <small>لوحة إدارة الدروس والإعلانات</small>
+        </div>
+      </div>
+
+      <nav class="admin-nav" aria-label="قائمة لوحة التحكم">
+        <button type="button" class="admin-nav-btn active" data-view="overview">نظرة عامة</button>
+        <button type="button" class="admin-nav-btn" data-view="lessons">كل الدروس</button>
+        <button type="button" class="admin-nav-btn" data-view="editor">درس جديد / محرر</button>
+        <button type="button" class="admin-nav-btn" data-view="settings">الإعدادات والإعلانات</button>
+        <button type="button" class="admin-nav-btn" data-view="publish">النشر والحفظ</button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <button type="button" id="admin-theme-btn">تبديل المظهر (فاتح/داكن)</button>
+        <a href="../index.html" target="_blank">معاينة الموقع ↗</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="view-title">نظرة عامة</h1>
+          <p id="view-subtitle">أضف دروساً جديدة، عدّل الإعلانات، وانشر التغييرات على موقعك بسهولة.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="top-new-lesson-btn">+ درس جديد</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="top-go-publish-btn">النشر على الموقع</button>
+        </div>
+      </div>
+
+      <div class="draft-banner" id="draft-banner">
+        <span>لديك تعديلات محفوظة محلياً في المتصفح للمعاينة — لا تنسَ نشرها من قسم "النشر والحفظ" لتظهر لكل الزوار.</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="banner-publish-btn">اذهب للنشر</button>
+      </div>
+
+      <!-- OVERVIEW VIEW -->
+      <section class="admin-view active" id="view-overview">
+        <div class="stats-row" id="admin-stats-row"></div>
+
+        <div class="panel-card">
+          <h2>كيف تضيف درساً جديداً في 3 خطوات؟</h2>
+          <ol style="margin:0;padding-right:20px;color:var(--text-secondary);line-height:1.95;">
+            <li>اضغط على <strong>"+ درس جديد"</strong>، اكتب العنوان، اختر المحور، والصورة، واكتب الدرس باستعمال أزرار التنسيق السهلة.</li>
+            <li>أضف المصطلحات التقنية (عربي ↔ فرنسي) وأسئلة الـ <strong>Quiz</strong> التفاعلية، ثم اضغط <strong>"حفظ الدرس"</strong>.</li>
+            <li>اذهب إلى قسم <strong>"النشر والحفظ"</strong> واضغط <strong>"نشر التغييرات إلى GitHub"</strong> (أو حمّل ملف <span class="mono">lessons.json</span>) ليظهر الدرس لجميع زوار السيت!</li>
+          </ol>
+        </div>
+
+        <div class="panel-card">
+          <h2>توزيع الدروس حسب المحاور</h2>
+          <div id="overview-cats" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;"></div>
+        </div>
+      </section>
+
+      <!-- LESSONS LIST VIEW -->
+      <section class="admin-view" id="view-lessons">
+        <div class="panel-card">
+          <div class="lessons-toolbar">
+            <input type="search" id="admin-search" placeholder="ابحث عن درس بالعنوان أو المصطلح...">
+            <select id="admin-cat-filter">
+              <option value="all">كل المحاور</option>
+            </select>
+            <select id="admin-status-filter">
+              <option value="all">كل الحالات</option>
+              <option value="published">منشور</option>
+              <option value="draft">مسودة</option>
+            </select>
+          </div>
+
+          <div class="table-wrap" style="margin:0;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>عنوان الدرس</th>
+                  <th>المحور</th>
+                  <th>المستوى</th>
+                  <th>الحالة</th>
+                  <th>التاريخ</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="admin-lessons-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON EDITOR VIEW -->
+      <section class="admin-view" id="view-editor">
+        <form id="lesson-editor-form">
+          <div class="panel-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+              <h2 style="margin:0;" id="editor-heading">إضافة درس جديد</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="editor-preview-page-btn">معاينة كزائر ↗</button>
+                <button type="submit" class="btn btn-primary btn-sm">حفظ الدرس</button>
+              </div>
+            </div>
+
+            <div class="editor-meta-grid">
+              <div class="field span-2">
+                <label for="ed-title">عنوان الدرس (بالعربية)</label>
+                <input type="text" id="ed-title" required placeholder="مثال: شرح القاطع التفاضلي Interrupteur différentiel">
+              </div>
+              <div class="field">
+                <label for="ed-status">حالة النشر</label>
+                <select id="ed-status">
+                  <option value="published">منشور (يظهر للزوار)</option>
+                  <option value="draft">مسودة (مخفي حالياً)</option>
+                </select>
+              </div>
+
+              <div class="field span-2">
+                <label for="ed-subfr">عنوان فرعي بالفرنسية (اختياري)</label>
+                <input type="text" id="ed-subfr" class="ltr" placeholder="Ex: Protection des personnes — 30 mA">
+              </div>
+              <div class="field">
+                <label for="ed-slug">رابط الدرس (Slug)</label>
+                <input type="text" id="ed-slug" class="ltr" required placeholder="interrupteur-differentiel">
+              </div>
+
+              <div class="field">
+                <label for="ed-cat">المحور</label>
+                <select id="ed-cat"></select>
+              </div>
+              <div class="field">
+                <label for="ed-level">المستوى</label>
+                <select id="ed-level">
+                  <option value="مبتدئ">مبتدئ</option>
+                  <option value="متوسط">متوسط</option>
+                  <option value="متقدم">متقدم</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ed-readtime">مدة القراءة</label>
+                <input type="text" id="ed-readtime" value="5 دقائق">
+              </div>
+
+              <div class="field">
+                <label for="ed-date">التاريخ</label>
+                <input type="date" id="ed-date">
+              </div>
+              <div class="field span-2">
+                <label for="ed-youtube">رابط فيديو YouTube (اختياري)</label>
+                <input type="url" id="ed-youtube" class="ltr" placeholder="https://www.youtube.com/watch?v=...">
+              </div>
+
+              <div class="field span-3">
+                <label for="ed-image">صورة الغلاف (اختر صورة جاهزة أو ضع رابطاً أو ارفع صورة إلى GitHub)</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input type="text" id="ed-image" class="ltr" style="flex:1;min-width:220px;" value="assets/images/cover-bases.jpg">
+                  <label class="btn btn-secondary btn-sm" style="margin:0;cursor:pointer;">
+                    رفع صورة لـ GitHub
+                    <input type="file" id="ed-image-upload" accept="image/*" style="display:none;">
+                  </label>
+                </div>
+                <div class="image-presets" id="image-presets"></div>
+              </div>
+
+              <div class="field span-3">
+                <label for="ed-excerpt">ملخص قصير للدرس (يظهر في البطاقة وفي Google SEO)</label>
+                <textarea id="ed-excerpt" rows="2" placeholder="وصف مختصر واضح يشجع القارئ على فتح الدرس..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2>محتوى الدرس (مع معاينة مباشرة)</h2>
+            <div class="editor-toolbar" id="editor-toolbar">
+              <button type="button" class="tb-btn" data-insert="h2">عنوان H2</button>
+              <button type="button" class="tb-btn" data-insert="h3">عنوان فرعي H3</button>
+              <button type="button" class="tb-btn" data-insert="bold">عريض</button>
+              <button type="button" class="tb-btn" data-insert="code">مصطلح / رمز</button>
+              <button type="button" class="tb-btn" data-insert="list">قائمة</button>
+              <button type="button" class="tb-btn" data-insert="formula">معادلة</button>
+              <button type="button" class="tb-btn" data-insert="tip">معلومة مفيدة</button>
+              <button type="button" class="tb-btn" data-insert="warning">تحذير سلامة</button>
+              <button type="button" class="tb-btn" data-insert="table">جدول</button>
+              <button type="button" class="tb-btn" data-insert="link">رابط</button>
+              <button type="button" class="tb-btn" data-insert="img">صورة</button>
+            </div>
+            <div class="editor-split">
+              <textarea id="ed-content" placeholder="اكتب محتوى الدرس هنا... استخدم الأزرار بالأعلى لإضافة عناوين، معادلات، جداول وصناديق تحذير."></textarea>
+              <div class="editor-preview article-body" id="ed-preview" style="padding:16px 20px;"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+              <h2 style="margin:0;">المصطلحات التقنية (عربي ↔ فرنسي)</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="add-term-btn">+ إضافة مصطلح</button>
+            </div>
+            <div class="repeater-list" id="terms-repeater"></div>
+          </div>
+
+          <div class="panel-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+              <h2 style="margin:0;">أسئلة الاختبار التفاعلي (Quiz)</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="add-quiz-btn">+ إضافة سؤال</button>
+            </div>
+            <div class="repeater-list" id="quiz-repeater"></div>
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="editor-cancel-btn">إلغاء</button>
+            <button type="submit" class="btn btn-primary">حفظ الدرس</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SETTINGS & ADS VIEW -->
+      <section class="admin-view" id="view-settings">
+        <form id="settings-form">
+          <div class="panel-card">
+            <h2>إعدادات الموقع والهوية</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="set-name">اسم الموقع</label>
+                <input type="text" id="set-name" class="ltr">
+              </div>
+              <div class="field">
+                <label for="set-ig-handle">حساب إنستغرام</label>
+                <input type="text" id="set-ig-handle" class="ltr" placeholder="@mr__electrique">
+              </div>
+              <div class="field">
+                <label for="set-ig-url">رابط صفحة إنستغرام</label>
+                <input type="url" id="set-ig-url" class="ltr">
+              </div>
+              <div class="field">
+                <label for="set-email">البريد الإلكتروني للتواصل</label>
+                <input type="email" id="set-email" class="ltr">
+              </div>
+              <div class="field">
+                <label for="set-currency">العملة في حاسبة الفاتورة</label>
+                <input type="text" id="set-currency" class="ltr" placeholder="DH">
+              </div>
+              <div class="field">
+                <label for="set-kwh">ثمن الكيلوواط ساعة الافتراضي</label>
+                <input type="number" step="0.05" id="set-kwh">
+              </div>
+            </div>
+            <div class="field" style="margin-top:14px;">
+              <label for="set-desc">وصف الموقع (SEO)</label>
+              <textarea id="set-desc" rows="2"></textarea>
+            </div>
+            <div class="field" style="margin-top:14px;">
+              <label for="set-ann-text">شريط الإعلان العلوي</label>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+                <label class="toggle-line"><input type="checkbox" id="set-ann-enabled"> تفعيل الشريط العلوي</label>
+              </div>
+              <input type="text" id="set-ann-text" placeholder="نص الإعلان...">
+              <input type="text" id="set-ann-link" class="ltr" placeholder="tools.html" style="margin-top:6px;">
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2>إدارة الإعلانات والربح (Google AdSense / Monetag / Adsterra)</h2>
+            <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;">
+              <label class="toggle-line"><input type="checkbox" id="ads-enabled"> تفعيل الإعلانات في الموقع</label>
+              <label class="toggle-line"><input type="checkbox" id="ads-placeholders"> إظهار مربعات المعاينة عند غياب الكود</label>
+            </div>
+            <div class="field" style="max-width:420px;margin-bottom:14px;">
+              <label for="ads-pub-id">معرف ناشر AdSense (Publisher ID)</label>
+              <input type="text" id="ads-pub-id" class="ltr" placeholder="ca-pub-XXXXXXXXXXXXXXXX">
+            </div>
+            <div class="field" style="margin-bottom:14px;">
+              <label for="ads-auto-script">كود إضافي في &lt;head&gt; (Auto Ads أو شبكة إعلانية أخرى)</label>
+              <textarea id="ads-auto-script" class="ltr" rows="3" placeholder="<script ...></script>"></textarea>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="slot-header">إعلان أعلى الرئيسية (header)</label>
+                <textarea id="slot-header" class="ltr" rows="3" placeholder="الصق كود <ins class=&quot;adsbygoogle&quot;..."></textarea>
+              </div>
+              <div class="field">
+                <label for="slot-inFeed">إعلان بين الدروس (inFeed)</label>
+                <textarea id="slot-inFeed" class="ltr" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label for="slot-articleTop">إعلان أعلى الدرس (articleTop)</label>
+                <textarea id="slot-articleTop" class="ltr" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label for="slot-articleMid">إعلان وسط الدرس (articleMid)</label>
+                <textarea id="slot-articleMid" class="ltr" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label for="slot-articleBottom">إعلان أسفل الدرس (articleBottom)</label>
+                <textarea id="slot-articleBottom" class="ltr" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label for="slot-sidebar">إعلان الجانب (sidebar)</label>
+                <textarea id="slot-sidebar" class="ltr" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label for="slot-tools">إعلان صفحة الحاسبات (tools)</label>
+                <textarea id="slot-tools" class="ltr" rows="3"></textarea>
+              </div>
+            </div>
+            <div style="margin-top:18px;">
+              <button type="submit" class="btn btn-primary">حفظ الإعدادات والإعلانات</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- PUBLISH VIEW -->
+      <section class="admin-view" id="view-publish">
+        <div class="panel-card">
+          <h2>النشر المباشر إلى GitHub بضغطة واحدة (موصى به)</h2>
+          <p style="margin:0 0 14px;color:var(--text-secondary);font-size:0.92rem;">
+            اربط هذه اللوحة بمستودع GitHub الخاص بموقعك مرة واحدة فقط. يتم حفظ التوكن <strong>في متصفحك فقط (localStorage)</strong> ولا يُرفع أبداً إلى الموقع أو أي سيرفر خارجي.
+          </p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="gh-repo">المستودع (owner/repo)</label>
+              <input type="text" id="gh-repo" class="ltr" placeholder="username/mr-electrique">
+            </div>
+            <div class="field">
+              <label for="gh-branch">الفرع (Branch)</label>
+              <input type="text" id="gh-branch" class="ltr" value="main">
+            </div>
+            <div class="field" style="grid-column:1 / -1;">
+              <label for="gh-token">GitHub Personal Access Token (بصلاحية Contents: Read & Write فقط)</label>
+              <input type="password" id="gh-token" class="ltr" placeholder="github_pat_...">
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <button type="button" class="btn btn-secondary" id="gh-save-creds-btn">حفظ إعدادات الربط محلياً</button>
+            <button type="button" class="btn btn-secondary" id="gh-test-btn">اختبار الاتصال</button>
+            <button type="button" class="btn btn-primary" id="gh-publish-btn">نشر التغييرات إلى الموقع الآن</button>
+          </div>
+          <pre class="publish-log" id="publish-log"></pre>
+        </div>
+
+        <div class="panel-card">
+          <h2>الحفظ والنسخ الاحتياطي اليدوي (بدون GitHub Token)</h2>
+          <p style="margin:0 0 14px;color:var(--text-secondary);font-size:0.92rem;">
+            يمكنك تحميل الملفات المحدّثة مباشرة واستبدالها داخل مجلد <span class="mono">data/</span> في موقعك.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="export-lessons-btn">تحميل lessons.json</button>
+            <button type="button" class="btn btn-secondary" id="export-config-btn">تحميل config.json</button>
+            <label class="btn btn-secondary" style="margin:0;cursor:pointer;">
+              استيراد lessons.json
+              <input type="file" id="import-lessons-input" accept=".json" style="display:none;">
+            </label>
+            <button type="button" class="btn btn-ghost" id="reset-local-btn" style="color:var(--danger);">مسح التعديلات المحلية والرجوع للأصل</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

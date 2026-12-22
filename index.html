@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr Electrique — دروس الكهرباء ببساطة وحاسبات تفاعلية</title>
+  <meta name="description" content="تعلم الكهرباء المنزلية والصناعية والإلكترونيك بالعربية مع المصطلحات التقنية بالفرنسية: دروس مبسطة، تمارين OFPPT، اختبارات تفاعلية وحاسبات كهربائية مجانية.">
+  <meta property="og:title" content="Mr Electrique — دروس الكهرباء ببساطة">
+  <meta property="og:description" content="منصة عربية بمصطلحات فرنسية لتعلم الكهرباء المنزلية والصناعية والإلكترونيك مع حاسبات واختبارات تفاعلية.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">تعلم الكهرباء من الصفر حتى الاحتراف بأسلوب عملي وواضح</h1>
+          <p class="hero-subtitle">
+            شروحات بالعربية مع أهم المصطلحات التقنية بالفرنسية (<span class="ltr">Tension, Courant, Disjoncteur, Contacteur</span>)، مع اختبارات تفاعلية بعد كل درس وحاسبات كهربائية تساعدك في الدراسة والعمل اليومي.
+          </p>
+
+          <form class="search-box" id="hero-search-form" role="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="hero-search-input" placeholder="ابحث عن درس أو مصطلح (مثال: قانون أوم، Va-et-vient، Disjoncteur)..." aria-label="البحث في الدروس">
+            <button type="submit" class="btn btn-primary btn-sm">بحث</button>
+          </form>
+
+          <div class="hero-actions">
+            <a href="#lessons" class="btn btn-primary">تصفح الدروس</a>
+            <a href="tools.html" class="btn btn-secondary">الحاسبات التفاعلية</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-stat">
+              <strong id="stat-lessons">8+</strong>
+              <span>درس منشور ومفصل</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="stat-axes">6</strong>
+              <span>محاور تعليمية</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="stat-quizzes">18+</strong>
+              <span>سؤال اختبار تفاعلي</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4</strong>
+              <span>حاسبات كهربائية مجانية</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="assets/images/hero-electricity.jpg" alt="طاولة عمل كهربائية بها ملتيميتر ومفكات معزولة وأسلاك نحاسية">
+          <div class="hero-caption">
+            <span>ابدأ بحساب <span class="ltr">Loi d'Ohm</span> ومقطع الكابل مباشرة</span>
+            <a href="tools.html">افتح الحاسبات ←</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ad-slot-wrapper" data-ad-slot="header"></div>
+    </div>
+
+    <section class="section" id="axes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">محاور التعلم</h2>
+            <p class="section-desc">اختر المحور الذي يناسب مستواك لعرض الدروس الخاصة به مباشرة.</p>
+          </div>
+        </div>
+        <div class="axes-grid" id="axes-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="lessons">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">أحدث الدروس والشروحات</h2>
+            <p class="section-desc">كل درس يضم مصطلحات عربي/فرنسي، أمثلة تطبيقية، واختباراً تفاعلياً لتثبيت الفهم.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filter-bar"></div>
+        <div class="lessons-grid" id="lessons-grid"></div>
+
+        <div class="ad-slot-wrapper" data-ad-slot="inFeed" style="margin-top:30px;"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tools-preview">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">حاسبات الكهرباء التفاعلية</h2>
+            <p class="section-desc">أدوات سريعة ومجانية للطلبة والتقنيين وأصحاب المنازل.</p>
+          </div>
+          <a href="tools.html" class="btn btn-secondary btn-sm">فتح جميع الحاسبات ←</a>
+        </div>
+
+        <div class="tools-preview-grid">
+          <a href="tools.html#ohm" class="tool-preview-card">
+            <div class="tool-preview-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>حاسبة قانون أوم والقدرة</h3>
+            <p>أدخل أي قيمتين من <span class="mono">U, I, R, P</span> واحصل فوراً على الباقي مع المعادلة المستعملة.</p>
+            <span class="tool-link">استخدم الحاسبة ←</span>
+          </a>
+
+          <a href="tools.html#cable" class="tool-preview-card">
+            <div class="tool-preview-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg>
+            </div>
+            <h3>مقطع الكابل والـ Disjoncteur</h3>
+            <p>اختر الطور والطول والقدرة لحساب <span class="ltr">Section (mm²)</span> والقاطع وهبوط التوتر.</p>
+            <span class="tool-link">استخدم الحاسبة ←</span>
+          </a>
+
+          <a href="tools.html#bill" class="tool-preview-card">
+            <div class="tool-preview-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4M8 18h4"/></svg>
+            </div>
+            <h3>حاسبة استهلاك الكهرباء</h3>
+            <p>أضف أجهزة المنزل لحساب الاستهلاك بـ <span class="mono">kWh</span> والتكلفة الشهرية التقريبية.</p>
+            <span class="tool-link">استخدم الحاسبة ←</span>
+          </a>
+
+          <a href="tools.html#resistor" class="tool-preview-card">
+            <div class="tool-preview-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h4l2-5 4 10 4-10 2 5h4"/></svg>
+            </div>
+            <h3>ألوان المقاومة</h3>
+            <p>حدد الحلقات الأربع لقراءة قيمة المقاومة بـ <span class="mono">Ω / kΩ / MΩ</span> مع رسم توضيحي مباشر.</p>
+            <span class="tool-link">استخدم الحاسبة ←</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="ig-banner">
+          <div>
+            <h2>تابعنا على إنستغرام <span class="ig-handle" id="ig-handle-text">@mr__electrique</span></h2>
+            <p>مقاطع قصيرة يومية (Reels)، مخططات سريعة، ونصائح عملية من الميدان الكهربائي — وكل درس جديد ستجد ملخصه وتمارينه هنا في الموقع.</p>
+          </div>
+          <a id="ig-cta-btn" href="https://www.instagram.com/mr__electrique" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            زيارة الصفحة على إنستغرام ←
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-root"></div>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

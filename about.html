@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>من نحن | Mr Electrique</title>
+  <meta name="description" content="تعرف على منصة Mr Electrique التعليمية المتخصصة في شرح دروس الكهرباء المنزلية والصناعية والإلكترونيك بالعربية مع المصطلحات الفرنسية.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+  <div id="site-header-root"></div>
+  <main class="container">
+    <article class="prose-page">
+      <h1>من نحن — <span class="ltr">Mr Electrique</span></h1>
+      <span class="prose-date">منصة تعليمية مجانية في مجال الكهرباء والإلكترونيك</span>
+
+      <p>
+        انطلقت منصة <strong>Mr Electrique</strong> كامتداد لصفحتنا التعليمية على إنستغرام، بهدف تقديم دروس كهرباء واضحة وعملية باللغة العربية مع الحفاظ على المصطلحات التقنية بالفرنسية كما تُدرّس وتُستعمل يومياً في المغرب والعالم الفرنكوفوني (<span class="ltr">Tension, Courant, Disjoncteur, Contacteur, Relais thermique...</span>).
+      </p>
+
+      <h2>رسالتنا</h2>
+      <p>
+        نؤمن أن فهم الكهرباء لا يحتاج إلى تعقيد أو حفظ أعمى للمعادلات. لذلك نحرص في كل درس على ربط النظرية بالتطبيق العملي، مع جداول مبسطة، رسوم توضيحية، مصطلحات ثنائية اللغة، واختبارات تفاعلية تساعد الطلبة والمبتدئين على تثبيت معلوماتهم.
+      </p>
+
+      <h2>المحاور التي نغطيها</h2>
+      <ul>
+        <li><strong>أساسيات الكهرباء (<span class="ltr">Bases & Lois</span>):</strong> قانون أوم، القدرة الكهربائية، التيار المتردد والمستمر.</li>
+        <li><strong>كهرباء منزلية (<span class="ltr">Électricité Bâtiment</span>):</strong> اللوحات الكهربائية، القواطع التفاضلية، دارات الإنارة والتأريض.</li>
+        <li><strong>كهرباء صناعية (<span class="ltr">Électricité Industrielle</span>):</strong> التحكم في المحركات، الكونتاكتور، المرحل الحراري ومخططات الإقلاع.</li>
+        <li><strong>إلكترونيك (<span class="ltr">Électronique</span>):</strong> المقاومات، الديود، المكثفات وأساسيات قراءة البطاقات.</li>
+        <li><strong>قياسات وصيانة (<span class="ltr">Mesures & Dépannage</span>):</strong> استعمال الملتيميتر وتشخيص الأعطال بأمان.</li>
+        <li><strong>تمارين وامتحانات (<span class="ltr">Exercices & OFPPT</span>):</strong> سلاسل محلولة للمراجعة والتحضير الجيد.</li>
+      </ul>
+
+      <h2>تواصل معنا</h2>
+      <p>
+        لاقتراح درس جديد، الإبلاغ عن خطأ تقني، أو طلب شراكة، تواصل معنا عبر صفحة <a href="contact.html" style="color:var(--tech);font-weight:700;text-decoration:underline;">اتصل بنا</a> أو عبر رسائل صفحتنا على إنستغرام.
+      </p>
+    </article>
+  </main>
+  <div id="site-footer-root"></div>
+  <script src="js/common.js"></script>
+  <script>
+    (async () => {
+      const cfg = await MrElectrique.loadConfig();
+      MrElectrique.renderHeader(cfg, 'about');
+      MrElectrique.renderFooter(cfg);
+    })();
+  </script>
+</body>
+</html>
