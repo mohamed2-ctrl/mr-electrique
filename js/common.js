@@ -53,22 +53,30 @@
     return '';
   }
 
+  function isDraftMode() {
+    const isAdmin = window.location.pathname.includes('/admin/');
+    const isPreview = new URLSearchParams(window.location.search).get('preview') === '1';
+    return isAdmin || isPreview;
+  }
+
   async function loadConfig() {
     const base = getBasePath();
     let cfg = null;
     try {
-      const res = await fetch(`${base}data/config.json?v=${Date.now()}`);
+      const res = await fetch(`${base}data/config.json?v=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) cfg = await res.json();
     } catch (e) {
       console.warn('Could not load config.json', e);
     }
-    try {
-      const local = localStorage.getItem(STORAGE_KEYS.localConfig);
-      if (local) {
-        const parsed = JSON.parse(local);
-        if (parsed && typeof parsed === 'object') cfg = parsed;
-      }
-    } catch (e) {}
+    if (isDraftMode()) {
+      try {
+        const local = localStorage.getItem(STORAGE_KEYS.localConfig);
+        if (local) {
+          const parsed = JSON.parse(local);
+          if (parsed && typeof parsed === 'object') cfg = parsed;
+        }
+      } catch (e) {}
+    }
     return cfg || {
       siteName: 'Mr Electrique',
       siteTagline: 'دروس الكهرباء ببساطة',
@@ -78,7 +86,7 @@
       currencyLabel: 'DH',
       defaultKwhPrice: 1.25,
       announcement: { enabled: false, text: '', link: '' },
-      ads: { enabled: true, showPlaceholders: true, publisherId: '', slots: {} },
+      ads: { enabled: true, showPlaceholders: false, publisherId: '', slots: {} },
       categories: []
     };
   }
@@ -87,7 +95,7 @@
     const base = getBasePath();
     let lessons = [];
     try {
-      const res = await fetch(`${base}data/lessons.json?v=${Date.now()}`);
+      const res = await fetch(`${base}data/lessons.json?v=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         lessons = Array.isArray(data.lessons) ? data.lessons : [];
@@ -95,13 +103,15 @@
     } catch (e) {
       console.warn('Could not load lessons.json', e);
     }
-    try {
-      const local = localStorage.getItem(STORAGE_KEYS.localLessons);
-      if (local) {
-        const parsed = JSON.parse(local);
-        if (Array.isArray(parsed)) lessons = parsed;
-      }
-    } catch (e) {}
+    if (isDraftMode()) {
+      try {
+        const local = localStorage.getItem(STORAGE_KEYS.localLessons);
+        if (local) {
+          const parsed = JSON.parse(local);
+          if (Array.isArray(parsed)) lessons = parsed;
+        }
+      } catch (e) {}
+    }
     if (!includeDrafts) {
       lessons = lessons.filter(l => (l.status || 'published') === 'published');
     }
