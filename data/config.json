@@ -15,7 +15,7 @@
   },
   "ads": {
     "enabled": true,
-    "showPlaceholders": true,
+    "showPlaceholders": false,
     "publisherId": "",
     "autoAdsScript": "",
     "slots": {

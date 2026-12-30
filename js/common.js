@@ -140,8 +140,7 @@
       { href: 'index.html#lessons', label: 'الدروس', key: 'lessons' },
       { href: 'tools.html', label: 'الحاسبات', key: 'tools' },
       { href: 'about.html', label: 'من نحن', key: 'about' },
-      { href: 'contact.html', label: 'اتصل بنا', key: 'contact' },
-      { href: 'admin/index.html', label: 'لوحة التحكم', key: 'admin' }
+      { href: 'contact.html', label: 'اتصل بنا', key: 'contact' }
     ];
 
     headerRoot.innerHTML = `
@@ -219,7 +218,6 @@
                 <li><a href="tools.html#cable">حاسبة مقطع الكابل</a></li>
                 <li><a href="tools.html#bill">حاسبة فاتورة الكهرباء</a></li>
                 <li><a href="tools.html#resistor">حاسبة ألوان المقاومة</a></li>
-                <li><a href="admin/index.html">لوحة التحكم (Admin)</a></li>
               </ul>
             </div>
             <div class="footer-col">
