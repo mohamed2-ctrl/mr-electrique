@@ -969,6 +969,13 @@ button, input, select, textarea {
   object-fit: cover;
 }
 
+.article-cover img[src$=".svg"],
+.lesson-card-media img[src$=".svg"] {
+  object-fit: contain;
+  background: #f8fafc;
+  padding: 6px;
+}
+
 .article-header {
   padding: 28px 32px 18px;
   border-bottom: 1px solid var(--border);
